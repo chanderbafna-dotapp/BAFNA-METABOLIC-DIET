@@ -9,7 +9,39 @@ from PIL import Image
 from datetime import datetime
 
 # ── Page Config ───────────────────────────────────────────────────────────────
-st.set_page_config(
+st.set_page_config
+# ── Simple Password Gate ──────────────────────────────────────────────────────
+def check_password():
+    if "authenticated" not in st.session_state:
+        st.session_state.authenticated = False
+
+    if st.session_state.authenticated:
+        return True
+
+    st.markdown("""
+    <div style="max-width:400px; margin:4rem auto; text-align:center;">
+        <h2 style="font-family:'Playfair Display',serif; color:#006D77;">
+            🏥 Bafna Metabolic Centre
+        </h2>
+        <p style="color:#636e72;">Staff access only</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        pwd = st.text_input("Clinic password", type="password",
+                            label_visibility="collapsed",
+                            placeholder="Enter clinic password")
+        if st.button("Enter", use_container_width=True):
+            if pwd == st.secrets.get("CLINIC_PASSWORD", ""):
+                st.session_state.authenticated = True
+                st.rerun()
+            else:
+                st.error("Incorrect password")
+    return False
+
+if not check_password():
+    st.stop()(
     page_title="Bafna Metabolic Centre",
     page_icon="🏥",
     layout="wide",
