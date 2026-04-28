@@ -1,0 +1,36 @@
+"Act as a Senior Endocrinologist, Pharmacologist, and Expert Python Developer. I need to profoundly refine app.py for the 'Bafna Empathy & Metabolic Command Center'.
+CRITICAL: DO NOT REMOVE any existing features (Math, InBody/CGM Uploads, Shift Workers, NIN Guidelines background reading, API integration).
+
+1. Refined Dietary Preferences (UI Update):
+
+Change the 'Cuisine' dropdown to specifically ask for Dietary Pattern: 'Vegetarian', 'Eggetarian', 'Vegan', 'Mixed (Veg & Non-Veg)'.
+
+2. Household Measurement Diet Recall (UI & Math Update):
+
+Fiber: Change fiber inputs from grams to household measures.
+
+Isabgol/Seeds -> 'Tablespoons (tbsp)'
+
+Raw Salad / Cooked Greens / Oats -> 'Bowls / Katoris'
+
+Fruits: Convert fruit inputs into dropdowns with specific serving sizes (e.g., '1 Medium Apple (~150g)', '1 Katori Grapes (~100g)', '1 Medium Mango (~200g)', '1 Slice Watermelon'). Map these selections to their respective calorie, carb, and fiber values in the backend.
+
+3. The Advanced Pharmacology Matrix (Major UI Update):
+Replace the simple medication multiselects with a dynamic, cascading clinical regimen selector.
+
+Add a st.selectbox for Core Regimen Type: 'OADs Only', 'Insulin Only', 'GLP-1 Only', 'OADs + Insulin', 'OADs + GLP-1', 'Insulin + GLP-1', 'Diet Control Only'.
+
+If OADs are included, show a multiselect for the drug class, and for each selected, add a dropdown for Frequency: 'Once Daily (OD)', 'Twice Daily (BD)', 'Thrice Daily (TDS)'.
+
+If Insulin is included, show a dropdown for Insulin Pattern: 'Basal-Bolus', 'Twice Daily Conventional (e.g., 30/70)', 'Twice Daily Analog Premix', 'Once Daily Basal (U100/U300)', 'Once Daily Degludec', 'Once Daily Co-formulation (IDegAsp)'.
+
+If GLP-1 is included, show a dropdown for GLP-1 Pattern: 'Daily Injectable', 'Daily Oral', 'Once Weekly Injectable'.
+
+4. The Anthropic System Prompt Update:
+Update the prompt to utilize this new precision data.
+
+📉 The Deficit Analysis: Calculate the fiber and fruit intake based on the new household measures.
+
+💊 Pharmacokinetics & Meal Timing: (CRITICAL) The AI must tailor the meal timings precisely to the Insulin Pattern and OAD Frequency. For example, if 'Twice Daily Analog Premix' is selected, ensure a strong carb anchor before the two main doses. If 'Once Weekly GLP-1' is selected, focus advice on managing early satiety and delayed gastric emptying (e.g., smaller, more frequent meals).
+
+Please execute the updates to app.py, ensuring the UI uses st.columns and conditional if statements to keep the pharmacology section clean and uncluttered."
